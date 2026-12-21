@@ -1,0 +1,6 @@
+﻿Issue Type,Summary,Description
+Story,Registration,"As a visitor, I want to create an account so that I can book flights."
+Story,Login,"As a user, I want to sign in securely so that only I can use my account."
+Story,Flight search,"As a user, I want to search flights so that I can choose a trip."
+Story,Payment,"As a user, I want to pay for a flight so that my booking is confirmed."
+Story,Itinerary,"As a user, I want to view and cancel my bookings."

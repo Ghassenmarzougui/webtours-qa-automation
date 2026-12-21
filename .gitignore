@@ -1,0 +1,6 @@
+.env
+jira_state.json
+__pycache__/
+.pytest_cache/
+results.xml
+.venv/

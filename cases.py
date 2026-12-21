@@ -1,0 +1,30 @@
+"""Single source of truth: stories and test cases. id: (story, type, title, data, expected)."""
+STORIES = {
+ "REG": ("Registration", "As a visitor, I want to create an account so that I can book flights."),
+ "LOG": ("Login", "As a user, I want to sign in securely so that only I can use my account."),
+ "SEA": ("Flight search", "As a user, I want to search flights so that I can choose a trip."),
+ "PAY": ("Payment", "As a user, I want to pay for a flight so that my booking is confirmed."),
+ "ITI": ("Itinerary", "As a user, I want to view and cancel my bookings."),
+}
+CASES = {
+ "REG_FT": ("REG","FT","Valid signup","new username, matching passwords","Account is created"),
+ "REG_ET": ("REG","ET","Passwords differ","abc12345 / xyz12345","Signup is refused"),
+ "REG_BT": ("REG","BT","1-character password","password a","Signup is refused"),
+ "REG_PT": ("REG","PT","Duplicate username","jojo","Signup is refused"),
+ "LOG_FT": ("LOG","FT","Valid login","jojo / bean","User is signed in"),
+ "LOG_ET": ("LOG","ET","Wrong password","jojo / wrong","Error is shown"),
+ "LOG_BT": ("LOG","BT","Empty fields","empty","User is not signed in"),
+ "LOG_PT": ("LOG","PT","Password not exposed in URL","jojo / wrongpass1","No URL contains the password"),
+ "SEA_FT": ("SEA","FT","One-way search","Denver to London","Flights are listed"),
+ "SEA_ET": ("SEA","ET","Same departure and arrival","Denver to Denver","Search is refused"),
+ "SEA_BT": ("SEA","BT","Zero passengers","0","Search is refused"),
+ "SEA_PT": ("SEA","PT","Search without login","direct URL","Search form is not available"),
+ "PAY_FT": ("PAY","FT","Complete a booking","card 4111111111111111, 12/30","Booking is confirmed"),
+ "PAY_ET": ("PAY","ET","Letters in card number","abcd","Payment is refused"),
+ "PAY_BT": ("PAY","BT","1-digit card number","1","Payment is refused"),
+ "PAY_PT": ("PAY","PT","Card number not stored in cookie","save card ticked","Cookie does not contain the card number"),
+ "ITI_FT": ("ITI","FT","Booked flight is listed","one booking","Itinerary shows the flight"),
+ "ITI_ET": ("ITI","ET","Cancel with nothing selected","no box ticked","Booking is kept"),
+ "ITI_BT": ("ITI","BT","Cancel all bookings","all","Itinerary is empty"),
+ "ITI_PT": ("ITI","PT","Cannot read another user's itinerary","edited cookie","Other user's flight is hidden"),
+}

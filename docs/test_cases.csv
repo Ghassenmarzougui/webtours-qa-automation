@@ -1,0 +1,21 @@
+﻿TCID,Summary,Story,Folder,Data,Expected Result,Actual Status
+REG_FT,Valid signup,Registration,/Registration/FT,"new username, matching passwords",Account is created,PASSED
+REG_ET,Passwords differ,Registration,/Registration/ET,abc12345 / xyz12345,Signup is refused,PASSED
+REG_BT,1-character password,Registration,/Registration/BT,password a,Signup is refused,FAILED
+REG_PT,Duplicate username,Registration,/Registration/PT,jojo,Signup is refused,PASSED
+LOG_FT,Valid login,Login,/Login/FT,jojo / bean,User is signed in,PASSED
+LOG_ET,Wrong password,Login,/Login/ET,jojo / wrong,Error is shown,PASSED
+LOG_BT,Empty fields,Login,/Login/BT,empty,User is not signed in,PASSED
+LOG_PT,Password not exposed in URL,Login,/Login/PT,jojo / wrongpass1,No URL contains the password,FAILED
+SEA_FT,One-way search,Flight search,/Flight search/FT,Denver to London,Flights are listed,PASSED
+SEA_ET,Same departure and arrival,Flight search,/Flight search/ET,Denver to Denver,Search is refused,FAILED
+SEA_BT,Zero passengers,Flight search,/Flight search/BT,0,Search is refused,FAILED
+SEA_PT,Search without login,Flight search,/Flight search/PT,direct URL,Search form is not available,FAILED
+PAY_FT,Complete a booking,Payment,/Payment/FT,"card 4111111111111111, 12/30",Booking is confirmed,PASSED
+PAY_ET,Letters in card number,Payment,/Payment/ET,abcd,Payment is refused,FAILED
+PAY_BT,1-digit card number,Payment,/Payment/BT,1,Payment is refused,FAILED
+PAY_PT,Card number not stored in cookie,Payment,/Payment/PT,save card ticked,Cookie does not contain the card number,FAILED
+ITI_FT,Booked flight is listed,Itinerary,/Itinerary/FT,one booking,Itinerary shows the flight,PASSED
+ITI_ET,Cancel with nothing selected,Itinerary,/Itinerary/ET,no box ticked,Booking is kept,PASSED
+ITI_BT,Cancel all bookings,Itinerary,/Itinerary/BT,all,Itinerary is empty,PASSED
+ITI_PT,Cannot read another user's itinerary,Itinerary,/Itinerary/PT,edited cookie,Other user's flight is hidden,FAILED
