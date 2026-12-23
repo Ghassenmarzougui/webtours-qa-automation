@@ -16,3 +16,4 @@ __pycache__/
 .venv/
 
 results.xml
+xray_results.json
